@@ -181,7 +181,8 @@ final class Weather {
             int code = code(sym);
             if (isWet(code)) x.wetAt = 0;   // already falling: the weather line says so
             boolean day = !sym.endsWith("_night");
-            String now = f(tC) + DotFont.DEG + " " + describe(code);
+            // "" first: a number + a char adds up (34 + '°' = 210) instead of joining.
+            String now = "" + f(tC) + DotFont.DEG + " " + describe(code);
             String range = "H " + f(hiC) + DotFont.DEG + "   L " + f(loC) + DotFont.DEG;
             return new Object[]{now, range, code, day, x};
         } finally {
