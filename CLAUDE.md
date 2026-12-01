@@ -106,7 +106,9 @@ Key files (`wheel-launcher/app/src/main/java/com/omar/wheel/`):
 2. Wait for the Actions run for that commit to finish successfully (`gh run watch`, or poll
    `https://api.github.com/repos/oelbasiony-code/wheel/actions/runs?per_page=1`).
    Downloading before it finishes gets the OLD apk.
-3. `curl -L -o wheel.apk https://github.com/oelbasiony-code/wheel/releases/download/latest/wheel.apk`
+3. `gh release download latest -R oelbasiony-code/wheel -p wheel.apk --clobber` (right after the
+   run, the plain download URL can still hand out the PREVIOUS apk from a cache: on Dec 1 that
+   installed the wrong build; check the size matches `gh release view latest --json assets`)
 4. `./adb connect 192.168.86.52 && ./adb install -r wheel.apk`
 5. Reopen Wheel: `./adb shell am start -n com.omar.wheel/.MainActivity`
 
