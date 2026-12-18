@@ -86,7 +86,7 @@ Key files (`wheel-launcher/app/src/main/java/com/omar/wheel/`):
   repo). Lights on/off with the TV only when the tile LIGHTS FOLLOW TV (all-apps list) is ON; off by default; opening an app
   from Wheel turns it that app's own color (Govee.colorFor, by package or wheel name: Netflix red,
   YouTube pink, Peacock orange, Tubi yellow, Hulu mint, Xbox pure green, Disney+ teal, Prime sky, PS deep blue,
-  HBO violet, Apple TV cool white). QUIET LIGHTS (Config.QUIET_LIGHTS, on since Dec 18): the strip's power supply
+  HBO violet, Apple TV cool white). QUIET LIGHTS (Config.QUIET_LIGHTS, built Dec 18, now OFF: Omar keeps the original colors, the hiss is faint enough): the strip's power supply
   hisses at any partial channel or dimming, so every color is snapped to a pure one at 100% (Govee.quiet): Netflix red,
   Peacock blue, YouTube and HBO magenta, Tubi yellow, Hulu and Xbox green, Disney+ and Prime cyan, PS blue, Apple TV
   white; the home light is white at 100% (Config.QUIET_HOME_RGB). Tested: red, green, blue alone are silent; white has a

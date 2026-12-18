@@ -160,7 +160,7 @@ final class Config {
      * are silent. With QUIET_LIGHTS on, every color Wheel sends is snapped to a pure one (each of red,
      * green, blue fully on or off) at 100% brightness, and the home light is QUIET_HOME_RGB.
      */
-    static final boolean QUIET_LIGHTS = true;
+    static final boolean QUIET_LIGHTS = false;   // off since Dec 18: Omar finds the faint hiss of the original colors livable
     static final int QUIET_HOME_RGB = 0xFFFFFF;    // white (a faint hiss, Omar is fine with it; red/green/blue alone are silent)
     static final int HOME_LIGHT_K = 2200;          // candlelight (Omar's pick over plain warm white)
     static final int HOME_LIGHT_BRIGHTNESS = 60;
