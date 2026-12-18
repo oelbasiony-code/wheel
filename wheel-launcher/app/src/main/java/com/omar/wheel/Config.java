@@ -154,6 +154,14 @@ final class Config {
      * From NIGHT_FROM_HOUR until NIGHT_UNTIL_HOUR it's candlelight instead (warmer, dimmer).
      * HOME_LIGHT_K = 0: no home light, the strip goes back to whatever it showed before.
      */
+    /**
+     * Quiet lights: the strip's power supply hisses whenever any color channel runs at partial power
+     * (dimming, or mixed colors like candlelight, amber, teal). Tested Dec 18: only pure colors at 100%
+     * are silent. With QUIET_LIGHTS on, every color Wheel sends is snapped to a pure one (each of red,
+     * green, blue fully on or off) at 100% brightness, and the home light is QUIET_HOME_RGB.
+     */
+    static final boolean QUIET_LIGHTS = true;
+    static final int QUIET_HOME_RGB = 0xFF0000;    // red: Omar's own pick when he quieted the hiss
     static final int HOME_LIGHT_K = 2200;          // candlelight (Omar's pick over plain warm white)
     static final int HOME_LIGHT_BRIGHTNESS = 60;
     static final int NIGHT_LIGHT_K = 2000;

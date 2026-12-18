@@ -61,7 +61,7 @@ final class Govee {
         if (p.contains("youtube") || l.contains("YOUTUBE")) return 0xFF1A8C;            // pink
         if (p.contains("peacock") || l.contains("PEACOCK")) return 0xFF3C00;            // orange (the strip runs green-heavy)
         if (p.contains("tubi") || l.contains("TUBI")) return 0xFF9A00;                  // yellow (shows as yellow on the strip)
-        if (p.startsWith("com.hulu") || l.contains("HULU")) return 0x1CE783;            // mint green
+        if (p.startsWith("com.hulu") || l.contains("HULU")) return 0x1CE760;            // mint green (quiet lights: snaps to pure green, so it differs from Disney+ cyan)
         if (p.startsWith("com.disney") || l.contains("DISNEY")) return 0x00E0B0;        // teal
         if (p.contains("avod") || p.contains("primevideo") || l.contains("PRIME")) return 0x00A8FF; // sky
         if (p.startsWith("com.wbd") || p.startsWith("com.hbo") || l.contains("HBO")) return 0x8A2BE2; // violet
@@ -73,7 +73,18 @@ final class Govee {
     /** Brightness (1-100) while an app's color shows; Wheel's home light sets its own. */
     static final int APP_BRIGHTNESS = 100;
 
+    /** A pure color (each channel fully on or off): the only kind the strip shows without hissing. */
+    static int quiet(int rgb) {
+        int r = (rgb >> 16) & 0xFF, g = (rgb >> 8) & 0xFF, b = rgb & 0xFF;
+        int out = (r >= 0x80 ? 0xFF0000 : 0) | (g >= 0x80 ? 0x00FF00 : 0) | (b >= 0x80 ? 0x0000FF : 0);
+        if (out == 0) {   // a dark color: keep just its strongest channel
+            out = r >= g && r >= b ? 0xFF0000 : g >= b ? 0x00FF00 : 0x0000FF;
+        }
+        return out;
+    }
+
     private static void brightness(Context c, int value) throws Exception {
+        if (Config.QUIET_LIGHTS) value = 100;   // dimming makes the strip hiss
         String ip = lanIp(c);
         if (ip != null) lanSend(ip, "brightness", new JSONObject().put("value", value));
         else cloud(c, "devices.capabilities.range", "brightness", value);
@@ -194,6 +205,7 @@ final class Govee {
     }
 
     private static void color(Context c, int rgb) throws Exception {
+        if (Config.QUIET_LIGHTS) rgb = quiet(rgb);
         String ip = lanIp(c);
         Log.i(HomeWatcher.TAG, "govee color " + String.format("%06X", rgb) + (ip != null ? " via LAN " + ip : " via cloud"));
         if (ip != null) lanColor(ip, rgb);
@@ -266,6 +278,12 @@ final class Govee {
         sentRgb = -1;
         sentBright = b;
         try {
+            if (Config.QUIET_LIGHTS) {   // candlelight hisses: a pure color at full brightness instead
+                sentBright = 100;
+                color(c, Config.QUIET_HOME_RGB);
+                brightness(c, 100);
+                return;
+            }
             String ip = lanIp(c);
             if (ip != null) {
                 lanSend(ip, "colorwc", new JSONObject().put("color", rgbJson(0))
