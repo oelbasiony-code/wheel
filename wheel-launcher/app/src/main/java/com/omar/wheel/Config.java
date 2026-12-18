@@ -161,7 +161,7 @@ final class Config {
      * green, blue fully on or off) at 100% brightness, and the home light is QUIET_HOME_RGB.
      */
     static final boolean QUIET_LIGHTS = true;
-    static final int QUIET_HOME_RGB = 0xFF0000;    // red: Omar's own pick when he quieted the hiss
+    static final int QUIET_HOME_RGB = 0xFFFFFF;    // white (a faint hiss, Omar is fine with it; red/green/blue alone are silent)
     static final int HOME_LIGHT_K = 2200;          // candlelight (Omar's pick over plain warm white)
     static final int HOME_LIGHT_BRIGHTNESS = 60;
     static final int NIGHT_LIGHT_K = 2000;

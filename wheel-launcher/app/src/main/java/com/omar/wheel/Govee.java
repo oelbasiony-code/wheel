@@ -59,7 +59,7 @@ final class Govee {
         String l = label == null ? "" : label.toUpperCase(java.util.Locale.US);
         if (p.startsWith("com.netflix") || l.contains("NETFLIX")) return 0xFF0000;      // red
         if (p.contains("youtube") || l.contains("YOUTUBE")) return 0xFF1A8C;            // pink
-        if (p.contains("peacock") || l.contains("PEACOCK")) return 0xFF3C00;            // orange (the strip runs green-heavy)
+        if (p.contains("peacock") || l.contains("PEACOCK")) return Config.QUIET_LIGHTS ? 0x0000FF : 0xFF3C00;   // quiet: blue (orange hisses); else orange (the strip runs green-heavy)
         if (p.contains("tubi") || l.contains("TUBI")) return 0xFF9A00;                  // yellow (shows as yellow on the strip)
         if (p.startsWith("com.hulu") || l.contains("HULU")) return 0x1CE760;            // mint green (quiet lights: snaps to pure green, so it differs from Disney+ cyan)
         if (p.startsWith("com.disney") || l.contains("DISNEY")) return 0x00E0B0;        // teal

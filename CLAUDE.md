@@ -87,9 +87,10 @@ Key files (`wheel-launcher/app/src/main/java/com/omar/wheel/`):
   from Wheel turns it that app's own color (Govee.colorFor, by package or wheel name: Netflix red,
   YouTube pink, Peacock orange, Tubi yellow, Hulu mint, Xbox pure green, Disney+ teal, Prime sky, PS deep blue,
   HBO violet, Apple TV cool white). QUIET LIGHTS (Config.QUIET_LIGHTS, on since Dec 18): the strip's power supply
-  hisses at any partial channel or dimming, so every color is snapped to a pure one at 100% (Govee.quiet): Netflix and
-  Peacock red, YouTube and HBO magenta, Tubi yellow, Hulu and Xbox green, Disney+ and Prime cyan, PS blue, Apple TV
-  white; the home light is red at 100% (Config.QUIET_HOME_RGB). The strip runs green-heavy: yellow = FF9A00, orange = FF3C00. Cloud allows ~10 commands/min: every app color and home light is sent (not only changes: Omar may set the strip by hand in the Govee app, which Wheel cannot see), stale requests dropped; a refused command is logged ("govee control ... refused") and the cached device id is cleared, back on Wheel it goes to the home light: candlelight 2200K at 60%, candlelight 2000K at 35% from 9 pm to 5 am (Config.HOME_LIGHT_*, NIGHT_*); it shifts by itself at 9 pm while you sit on Wheel.
+  hisses at any partial channel or dimming, so every color is snapped to a pure one at 100% (Govee.quiet): Netflix red,
+  Peacock blue, YouTube and HBO magenta, Tubi yellow, Hulu and Xbox green, Disney+ and Prime cyan, PS blue, Apple TV
+  white; the home light is white at 100% (Config.QUIET_HOME_RGB). Tested: red, green, blue alone are silent; white has a
+  faint hiss (Omar OK with it); yellow and magenta hiss more. The strip runs green-heavy: yellow = FF9A00, orange = FF3C00. Cloud allows ~10 commands/min: every app color and home light is sent (not only changes: Omar may set the strip by hand in the Govee app, which Wheel cannot see), stale requests dropped; a refused command is logged ("govee control ... refused") and the cached device id is cleared, back on Wheel it goes to the home light: candlelight 2200K at 60%, candlelight 2000K at 35% from 9 pm to 5 am (Config.HOME_LIGHT_*, NIGHT_*); it shifts by itself at 9 pm while you sit on Wheel.
   Needs "LAN Control" on in the Govee Home app (on as of Dec 18; strip at 192.168.86.32). LAN is preferred even with a
   cloud key, and re-scanned every 10 min. Dec 18: the cloud key's account listed NO lights ("data":[]), so cloud-only
   control silently did nothing; LAN fixed it.
