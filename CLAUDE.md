@@ -97,6 +97,9 @@ Key files (`wheel-launcher/app/src/main/java/com/omar/wheel/`):
 
 - adb is at `~/Desktop/platform-tools/adb` (run as `./adb` from that folder).
 - Fire Stick IP: `192.168.86.52` (port 5555). Connect: `./adb connect 192.168.86.52`.
+- Never `am force-stop com.omar.wheel`: Android then turns off the HomeWatcher accessibility service, so Home goes to
+  the Fire TV home (fix: `settings put secure enabled_accessibility_services com.omar.wheel/com.omar.wheel.HomeWatcher`
+  and `settings put secure accessibility_enabled 1`). To reopen Wheel use `am start` only.
 - If adb says "No route to host" or "unauthorized": `./adb kill-server`, connect again,
   and accept the prompt on the TV.
 

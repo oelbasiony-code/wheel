@@ -195,6 +195,7 @@ final class Govee {
 
     private static void color(Context c, int rgb) throws Exception {
         String ip = lanIp(c);
+        Log.i(HomeWatcher.TAG, "govee color " + String.format("%06X", rgb) + (ip != null ? " via LAN " + ip : " via cloud"));
         if (ip != null) lanColor(ip, rgb);
         else cloud(c, "devices.capabilities.color_setting", "colorRgb", rgb);
     }
@@ -520,13 +521,13 @@ final class Govee {
     /** {device id, sku} of the first light on the account (saved after the first look). */
     private static String[] cloudDevice(Context c) throws Exception {
         SharedPreferences p = sp(c);
-        if (p.getString(K_KEY, "").isEmpty()) return null;
+        if (p.getString(K_KEY, "").isEmpty()) { Log.w(HomeWatcher.TAG, "govee: no cloud key saved"); return null; }
         String id = p.getString(K_DEVICE, ""), sku = p.getString(K_SKU, "");
         if (!id.isEmpty()) return new String[]{id, sku};
         JSONObject r = http(c, "GET", CLOUD + "user/devices", null);
         if (r == null) return null;
         JSONArray list = r.optJSONArray("data");
-        if (list == null || list.length() == 0) return null;
+        if (list == null || list.length() == 0) { Log.w(HomeWatcher.TAG, "govee: no lights on the account: " + r); return null; }
         JSONObject pick = list.getJSONObject(0);
         for (int i = 0; i < list.length(); i++) {
             if (list.getJSONObject(i).optString("sku").startsWith("H615")) pick = list.getJSONObject(i);
@@ -554,6 +555,7 @@ final class Govee {
             int code = con.getResponseCode();
             InputStream in = code < 400 ? con.getInputStream() : con.getErrorStream();
             String text = in == null ? "" : new Scanner(in, "UTF-8").useDelimiter("\\A").next();
+            Log.i(HomeWatcher.TAG, "govee " + method + " " + url.replace(CLOUD, "") + " -> " + code + " " + (text.length() > 160 ? text.substring(0, 160) : text));
             if (code >= 400) {
                 Log.w(HomeWatcher.TAG, "govee cloud " + code + ": " + text);
                 return null;
