@@ -381,14 +381,24 @@ final class Govee {
 
     // ---------------------------------------------------------------- LAN API
 
+    private static volatile long lastScan;
+
+    /** The strip on Wi-Fi (preferred over the cloud: it works whichever Govee account the strip is on).
+     *  Looked up again every 10 minutes, so a new address from the router is picked up by itself. */
     private static String lanIp(Context c) {
         SharedPreferences p = sp(c);
         String ip = p.getString(K_IP, "");
-        if (!ip.isEmpty()) return ip;
-        if (!p.getString(K_KEY, "").isEmpty()) return null;   // cloud set up instead
-        ip = scan(c);
-        if (ip != null) p.edit().putString(K_IP, ip).apply();
-        return ip;
+        long now = System.currentTimeMillis();
+        if (ip.isEmpty() || now - lastScan > 10 * 60 * 1000L) {
+            lastScan = now;
+            String found = scan(c);
+            if (found != null) {
+                if (!found.equals(ip)) Log.i(HomeWatcher.TAG, "govee strip on Wi-Fi at " + found);
+                p.edit().putString(K_IP, found).apply();
+                return found;
+            }
+        }
+        return ip.isEmpty() ? null : ip;
     }
 
     /** Asks every Govee light on the network to say where it is; takes the first answer. */
