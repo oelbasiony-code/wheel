@@ -179,15 +179,13 @@ final class Govee {
                         p.edit().putString(K_SAVED, now.toJson()).apply();
                     }
                     p.edit().putBoolean(K_TINTED, true).apply();
-                    if (sentRgb != rgb || sentHome) {
-                        color(c, rgb);
-                        sentRgb = rgb;
-                        sentHome = false;
-                    }
-                    if (sentBright != APP_BRIGHTNESS) {
-                        brightness(c, APP_BRIGHTNESS);
-                        sentBright = APP_BRIGHTNESS;
-                    }
+                    // Always send: the strip can be changed by hand in the Govee app, and Wheel
+                    // can't see that, so skipping "already sent" colors left it stuck.
+                    color(c, rgb);
+                    sentRgb = rgb;
+                    sentHome = false;
+                    brightness(c, APP_BRIGHTNESS);
+                    sentBright = APP_BRIGHTNESS;
                 } catch (Exception e) {
                     Log.w(HomeWatcher.TAG, "govee tint: " + e);
                 }
@@ -212,7 +210,7 @@ final class Govee {
                 SharedPreferences p = sp(c);
                 try {
                     if (Config.HOME_LIGHT_K > 0) {
-                        if (!sentHome || homeWasNight == null || homeWasNight != night()) home(c);
+                        home(c);   // always: it may have been changed by hand in the Govee app
                         p.edit().putBoolean(K_TINTED, false).apply();
                         return;
                     }
@@ -485,7 +483,13 @@ final class Govee {
                 .put("payload", new JSONObject().put("sku", dev[1]).put("device", dev[0])
                         .put("capability", new JSONObject().put("type", type)
                                 .put("instance", instance).put("value", value)));
-        http(c, "POST", CLOUD + "device/control", body);
+        JSONObject r = http(c, "POST", CLOUD + "device/control", body);
+        int code = r == null ? -1 : r.optInt("code", 200);
+        if (code != 200) {
+            Log.w(HomeWatcher.TAG, "govee control " + instance + " refused: " + (r == null ? "no answer" : r.toString()));
+            // The strip may have been removed and re-added in the Govee app (new device id): look it up again next time.
+            sp(c).edit().remove(K_DEVICE).remove(K_SKU).apply();
+        }
     }
 
     private static State cloudRead(Context c) throws Exception {
