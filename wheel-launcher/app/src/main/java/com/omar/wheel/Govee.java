@@ -61,6 +61,7 @@ final class Govee {
         if (p.contains("youtube") || l.contains("YOUTUBE")) return 0xFF1A8C;            // pink
         if (p.contains("peacock") || l.contains("PEACOCK")) return Config.QUIET_LIGHTS ? 0x0000FF : 0xFF3C00;   // quiet: blue (orange hisses); else orange (the strip runs green-heavy)
         if (p.contains("tubi") || l.contains("TUBI")) return 0xFF9A00;                  // yellow (shows as yellow on the strip)
+        if (p.contains("pluto") || l.contains("PLUTO")) return 0xFF9A00;                // Pluto TV: yellow too (Omar's pick)
         if (p.startsWith("com.hulu") || l.contains("HULU")) return 0x1CE760;            // mint green (quiet lights: snaps to pure green, so it differs from Disney+ cyan)
         if (p.startsWith("com.disney") || l.contains("DISNEY")) return 0x00E0B0;        // teal
         if (p.contains("avod") || p.contains("primevideo") || l.contains("PRIME")) return 0x00A8FF; // sky
